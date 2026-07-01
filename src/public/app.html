@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<div id="authWrap" class="auth-wrap">
+  <div class="auth-box">
+    <div class="auth-brand">
+      <div class="auth-brand-icon">B</div>
+      <div class="auth-brand-name">Belon</div>
+    </div>
+    <h1>Welcome back</h1>
+    <p>Your CRM data, answered in plain English.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="showTab('login')">Sign in</button>
+      <button class="auth-tab" onclick="showTab('register')">Create account</button>
+    </div>
+
+    <div id="loginForm">
+      <div class="field">
+        <label>Email</label>
+        <input id="loginEmail" type="email" placeholder="you@company.com">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="loginPass" type="password" placeholder="••••••••">
+      </div>
+      <button class="btn-primary" onclick="login()">Sign in</button>
+      <div id="loginError" class="auth-error"></div>
+    </div>
+
+    <div id="registerForm" class="hidden">
+      <div class="field">
+        <label>Organization name</label>
+        <input id="regOrg" type="text" placeholder="Acme Inc.">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input id="regEmail" type="email" placeholder="you@company.com">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="regPass" type="password" placeholder="Min 8 characters">
+      </div>
+      <button class="btn-primary" onclick="register()">Create account</button>
+      <div id="regError" class="auth-error"></div>
+    </div>
+  </div>
+</div>
+
+<div id="appWrap" class="app hidden">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">B</div>
+      <div>
+        <div class="logo-name">Belon</div>
+        <div class="logo-org" id="orgName"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+
+      <div class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <span>Dashboard</span>
+      </div>
+
+      <div class="nav-item" data-page="query" onclick="showPage('query')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Ask AI</span>
+      </div>
+
+      <div class="nav-section-label">CRM</div>
+
+      <div class="nav-item" data-page="contacts" onclick="showPage('contacts')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Contacts</span>
+      </div>
+
+      <div class="nav-item" data-page="companies" onclick="showPage('companies')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>
+        </svg>
+        <span>Companies</span>
+      </div>
+
+      <div class="nav-item" data-page="deals" onclick="showPage('deals')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+        <span>Deals</span>
+      </div>
+
+      <div class="nav-item" data-page="pipeline" onclick="showPage('pipeline')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="8" rx="1"/>
+        </svg>
+        <span>Pipeline</span>
+      </div>
+
+      <div class="nav-section-label">Activity</div>
+
+      <div class="nav-item" data-page="tasks" onclick="showPage('tasks')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        <span>Tasks</span>
+      </div>
+
+      <div class="nav-item" data-page="activities" onclick="showPage('activities')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <span>Activities</span>
+      </div>
+
+      <div class="nav-item" data-page="notes" onclick="showPage('notes')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        <span>Notes</span>
+      </div>
+
+      <div class="nav-item" data-page="calendar" onclick="showPage('calendar')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span>Calendar</span>
+      </div>
+
+      <div class="nav-section-label">Org</div>
+
+      <div class="nav-item" data-page="users" onclick="showPage('users')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/>
+        </svg>
+        <span>Team</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">?</div>
+        <div class="user-email" id="userEmail"></div>
+      </div>
+      <button class="btn-logout" onclick="logout()">Sign out</button>
+    </div>
+  </aside>
+
+  <div class="main-container">
+
+    <header class="top-header">
+      <h1 class="header-title" id="headerTitle">Dashboard</h1>
+      <div class="header-spacer"></div>
+      <div class="header-search">
+        <svg class="header-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" placeholder="Search...">
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-user">
+        <div class="header-user-avatar" id="headerUserAvatar">?</div>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <div id="page-dashboard" class="page active">
+        <div class="dashboard-2col">
+          <div class="dashboard-main-col">
+            <div class="page-header">
+              <div class="page-title">Dashboard</div>
+              <div class="page-sub" id="lastSync">Loading...</div>
+            </div>
+            <div class="cards" id="dashCards"></div>
+            <div class="health-bar-wrap">
+              <h3>Data Health Score — <span id="healthOverall">—</span></h3>
+              <div id="healthBars"></div>
+              <div id="healthRecs" style="margin-top:14px;"></div>
+            </div>
+          </div>
+
+          <div class="setup-checklist-panel" id="setupChecklistPanel" style="display:none;">
+            <div class="scp-header">
+              <div class="scp-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#2563EB;vertical-align:-2px;margin-right:6px;"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                Getting started
+              </div>
+              <button class="scp-close" onclick="dismissChecklist()" title="Dismiss">×</button>
+            </div>
+            <div class="scp-progress-wrap">
+              <div class="scp-progress-bar"><div class="scp-progress-fill" id="scpFill" style="width:25%"></div></div>
+              <div class="scp-progress-text" id="scpText">1 of 4 complete</div>
+            </div>
+            <div class="scp-steps">
+              <div class="scp-step done" id="scp-account">
+                <div class="scp-step-icon">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="scp-step-body">
+                  <div class="scp-step-title">Create account</div>
+                </div>
+              </div>
+              <div class="scp-step" id="scp-crm">
+                <div class="scp-step-icon scp-pending-icon"></div>
+                <div class="scp-step-body">
+                  <div class="scp-step-title">Connect HubSpot</div>
+                  <div class="scp-step-desc">Import your CRM data</div>
+                </div>
+              </div>
+              <div class="scp-step" id="scp-sync">
+                <div class="scp-step-icon scp-pending-icon"></div>
+                <div class="scp-step-body">
+                  <div class="scp-step-title">Wait for sync</div>
+                  <div class="scp-step-desc">Usually 2–3 min</div>
+                </div>
+              </div>
+              <div class="scp-step" id="scp-ask">
+                <div class="scp-step-icon scp-pending-icon"></div>
+                <div class="scp-step-body">
+                  <div class="scp-step-title">Ask your first question</div>
+                  <div class="scp-step-desc">Try the AI assistant</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-query" class="page chat-page">
+        <div class="chat-layout">
+
+          <div class="chat-sidebar">
+            <div class="chat-sidebar-top">
+              <span class="chat-sidebar-label">Chats</span>
+              <button class="chat-new-btn" onclick="newConversation()" title="New chat">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+            <div class="chat-conv-list" id="chatConvList">
+              <div class="chat-conv-empty">No chats yet</div>
+            </div>
+          </div>
+
+          <div class="chat-main">
+            <div class="chat-welcome" id="chatWelcome">
+              <div class="chat-welcome-icon">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="chat-welcome-title">Ask anything about your pipeline</div>
+              <div class="chat-welcome-sub">I have access to your full CRM — deals, contacts, activities, notes.</div>
+              <div class="chat-quick-prompts">
+                <button onclick="quickSend('Who should I contact today?')">Who should I contact today?</button>
+                <button onclick="quickSend('Which deals are slipping?')">Which deals are slipping?</button>
+                <button onclick="quickSend('What changed this week?')">What changed this week?</button>
+                <button onclick="quickSend('Which contacts have no follow-up?')">Which contacts have no follow-up?</button>
+                <button onclick="quickSend('Show me high-priority open deals')">Show me high-priority open deals</button>
+                <button onclick="quickSend('Summarize recent activities')">Summarize recent activities</button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages" style="display:none;"></div>
+
+            <div class="chat-input-bar">
+              <div class="chat-input-wrap">
+                <textarea id="chatInput" class="chat-input" placeholder="Ask anything about your CRM…" rows="1"></textarea>
+                <button class="chat-send-btn" id="chatSendBtn" onclick="sendChatMessage()">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+              <div class="chat-input-hint">Enter to send · Shift+Enter for new line</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="page-contacts" class="page">
+        <div class="page-header">
+          <div class="page-title">Contacts</div>
+          <div class="page-sub">All contacts synced from your CRM</div>
+        </div>
+        <div class="filter-bar">
+          <button class="btn btn-blue" onclick="showContactModal()">+ Add Contact</button>
+          <div class="section-dots-wrap" style="margin-left:8px;">
+            <button class="section-dots-btn" onclick="toggleMenu('contactsMenu')" title="More options">⋯</button>
+            <div class="section-dots-menu hidden" id="contactsMenu">
+              <div class="sdm-item" onclick="toggleShowDeleted('contacts')">
+                <span id="contactsDeletedLabel">Show deleted</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Title</th>
+                <th>Stage</th>
+                <th>Last contacted</th>
+                <th style="width:70px;"></th>
+              </tr>
+            </thead>
+            <tbody id="contactsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="page-companies" class="page">
+        <div class="page-header">
+          <div class="page-title">Companies</div>
+          <div class="page-sub">All companies synced from your CRM</div>
+        </div>
+        <div class="filter-bar">
+          <button class="btn btn-blue" onclick="showCompanyModal()">+ Add Company</button>
+          <div class="section-dots-wrap" style="margin-left:8px;">
+            <button class="section-dots-btn" onclick="toggleMenu('companiesMenu')" title="More options">⋯</button>
+            <div class="section-dots-menu hidden" id="companiesMenu">
+              <div class="sdm-item" onclick="toggleShowDeleted('companies')">
+                <span id="companiesDeletedLabel">Show deleted</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Industry</th>
+                <th>Country</th>
+                <th>Revenue</th>
+                <th style="width:70px;"></th>
+              </tr>
+            </thead>
+            <tbody id="companiesTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="page-deals" class="page">
+        <div class="page-header">
+          <div class="page-title">Deals</div>
+          <div class="page-sub">All deals from your CRM + manually added</div>
+        </div>
+        <div class="filter-bar">
+          <input id="dealSearch" type="text" class="filter-input" placeholder="Search deals..." style="width:220px;" oninput="filterDeals()">
+          <select id="dealStageFilter" class="filter-select" onchange="filterDeals()">
+            <option value="">All stages</option>
+          </select>
+          <button class="btn ml-auto btn-blue" onclick="showAddDealModal()">+ Add Deal</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Deal</th>
+                <th>Company</th>
+                <th>Stage</th>
+                <th>Value</th>
+                <th>Priority</th>
+                <th>Close Date</th>
+                <th>Source</th>
+                <th style="width:70px;"></th>
+              </tr>
+            </thead>
+            <tbody id="dealsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="page-tasks" class="page">
+        <div class="page-header">
+          <div class="page-title">Tasks</div>
+          <div class="page-sub">Your open tasks from HubSpot and manually added</div>
+        </div>
+        <div class="filter-bar">
+          <button class="btn ml-auto btn-blue" onclick="showAddTaskModal()">+ Add Task</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Type</th>
+                <th>Deal</th>
+                <th>Contact</th>
+                <th>Due</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th style="width:70px;"></th>
+              </tr>
+            </thead>
+            <tbody id="tasksTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="page-activities" class="page">
+        <div class="page-header">
+          <div class="page-title">Activities</div>
+          <div class="page-sub">Calls, meetings and emails from your CRM</div>
+        </div>
+        <div class="filter-bar">
+          <div class="pill-tabs" style="margin:0;">
+            <button class="pill-tab active" id="act-all" onclick="filterActivities('all')">All</button>
+            <button class="pill-tab" id="act-call" onclick="filterActivities('call')">Calls</button>
+            <button class="pill-tab" id="act-meeting" onclick="filterActivities('meeting')">Meetings</button>
+            <button class="pill-tab" id="act-email" onclick="filterActivities('email')">Emails</button>
+          </div>
+          <button class="btn ml-auto btn-blue" onclick="showActivityModal()">+ Add Activity</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Subject</th>
+                <th>Contact</th>
+                <th>Deal</th>
+                <th>Duration</th>
+                <th>Date</th>
+                <th style="width:70px;"></th>
+              </tr>
+            </thead>
+            <tbody id="activitiesTable"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:28px;">
+          <div style="font-size:14px; font-weight:600; color:#111827; margin-bottom:16px;">Email Activity</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Contact</th>
+                  <th>Deal</th>
+                  <th>Opens</th>
+                  <th>Clicks</th>
+                  <th>Replies</th>
+                  <th>Sent</th>
+                </tr>
+              </thead>
+              <tbody id="emailsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-notes" class="page">
+        <div class="page-header">
+          <div class="page-title">Notes</div>
+          <div class="page-sub">Notes from HubSpot and manually added</div>
+        </div>
+        <div class="filter-bar">
+          <button class="btn ml-auto btn-blue" onclick="showAddNoteModal()">+ Add Note</button>
+        </div>
+        <div id="notesList"></div>
+      </div>
+
+      <div id="page-pipeline" class="page pipeline-page">
+        <div class="page-header" style="display:flex; align-items:center; justify-content:space-between; flex-shrink:0;">
+          <div>
+            <div class="page-title">Pipeline</div>
+            <div class="page-sub">Deals by stage — click any card to see details</div>
+          </div>
+          <button class="btn btn-blue" onclick="showAddDealModal()">+ Add Deal</button>
+        </div>
+        <div class="kanban" id="kanbanBoard"></div>
+      </div>
+
+      <div id="page-calendar" class="page">
+        <div class="page-header">
+          <div class="page-title">Calendar</div>
+          <div class="page-sub">Upcoming meetings from Google Calendar</div>
+        </div>
+        <div id="calendarList"></div>
+      </div>
+
+      <div id="page-users" class="page">
+        <div class="page-header">
+          <div class="page-title">Team</div>
+          <div class="page-sub">Manage your organization members</div>
+        </div>
+        <div class="invite-row">
+          <input id="inviteEmail" type="email" placeholder="colleague@company.com">
+          <select id="inviteRole">
+            <option value="member">Member</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button onclick="inviteUser()">Send invite</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Joined</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="flow-overlay" id="dealDetailModal" style="display:none;">
+
+  <div class="flow-topbar">
+    <div class="flow-topbar-left">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+        <circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/>
+        <line x1="9" y1="6" x2="15" y2="6"/><line x1="9" y1="18" x2="15" y2="18"/>
+        <line x1="6" y1="9" x2="6" y2="15"/><line x1="18" y1="9" x2="18" y2="15"/>
+      </svg>
+      <div class="flow-topbar-title" id="flowTopbarTitle">Deal Canvas</div>
+    </div>
+    <div class="flow-topbar-right">
+      <button class="flow-close-btn" onclick="closeDealDetail()">✕</button>
+    </div>
+  </div>
+
+  <div class="flow-viewport" id="flowViewport">
+    <div class="flow-canvas" id="flowCanvas" style="width:3000px;height:2200px;">
+      <svg class="flow-svg" id="flowSvg" width="3000" height="2200" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+
+  <div class="flow-toolbar">
+    <div class="flow-zoom-wrap">
+      <button class="flow-zoom-btn" onclick="flowZoom(-0.12)" title="Zoom out">−</button>
+      <span class="flow-zoom-val" id="flowZoomVal">75%</span>
+      <button class="flow-zoom-btn" onclick="flowZoom(0.12)" title="Zoom in">+</button>
+      <button class="flow-zoom-btn" onclick="flowZoomReset()" title="Reset view" style="font-size:13px;">⌂</button>
+    </div>
+    <div class="flow-toolbar-sep"></div>
+    <div class="flow-filters">
+      <button class="flow-filter active" onclick="flowFilterType(this,'all')">All</button>
+      <button class="flow-filter" onclick="flowFilterType(this,'notes')">📝 Notes</button>
+      <button class="flow-filter" onclick="flowFilterType(this,'emails')">✉️ Emails</button>
+      <button class="flow-filter" onclick="flowFilterType(this,'calls')">📞 Calls</button>
+      <button class="flow-filter" onclick="flowFilterType(this,'meetings')">📅 Meetings</button>
+      <button class="flow-filter" onclick="flowFilterType(this,'tasks')">✓ Tasks</button>
+    </div>
+  </div>
+
+</div>
+
+<div id="contactModal" class="modal-overlay">
+  <div class="modal-box modal-box-lg">
+    <div class="modal-header">
+      <div class="modal-title" id="contactModalTitle">Add Contact</div>
+      <button class="modal-close" onclick="closeContactModal()">×</button>
+    </div>
+    <input type="hidden" id="contactEditId">
+    <div class="modal-grid-2">
+      <div class="field">
+        <label>First name</label>
+        <input id="contactFirstName" type="text" placeholder="Jane">
+      </div>
+      <div class="field">
+        <label>Last name</label>
+        <input id="contactLastName" type="text" placeholder="Smith">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input id="contactEmail" type="email" placeholder="jane@acme.com">
+      </div>
+      <div class="field">
+        <label>Phone</label>
+        <input id="contactPhone" type="text" placeholder="+1 555 000 0000">
+      </div>
+      <div class="field">
+        <label>Job title</label>
+        <input id="contactJobTitle" type="text" placeholder="VP of Sales">
+      </div>
+      <div class="field">
+        <label>Department</label>
+        <input id="contactDept" type="text" placeholder="Sales">
+      </div>
+      <div class="field">
+        <label>Company</label>
+        <select id="contactCompanyId">
+          <option value="">— None —</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Lifecycle stage</label>
+        <select id="contactLifecycle">
+          <option value="">—</option>
+          <option value="subscriber">Subscriber</option>
+          <option value="lead">Lead</option>
+          <option value="mql">MQL</option>
+          <option value="sql">SQL</option>
+          <option value="opportunity">Opportunity</option>
+          <option value="customer">Customer</option>
+        </select>
+      </div>
+      <div class="field" style="grid-column:1/-1;">
+        <label>LinkedIn URL</label>
+        <input id="contactLinkedin" type="text" placeholder="https://linkedin.com/in/...">
+      </div>
+    </div>
+    <button class="btn-primary" onclick="saveContact()">Save Contact</button>
+  </div>
+</div>
+
+<div id="companyModal" class="modal-overlay">
+  <div class="modal-box modal-box-lg">
+    <div class="modal-header">
+      <div class="modal-title" id="companyModalTitle">Add Company</div>
+      <button class="modal-close" onclick="closeCompanyModal()">×</button>
+    </div>
+    <input type="hidden" id="companyEditId">
+    <div class="modal-grid-2">
+      <div class="field" style="grid-column:1/-1;">
+        <label>Company name *</label>
+        <input id="companyName" type="text" placeholder="Acme Corporation">
+      </div>
+      <div class="field">
+        <label>Domain</label>
+        <input id="companyDomain" type="text" placeholder="acme.com">
+      </div>
+      <div class="field">
+        <label>Website</label>
+        <input id="companyWebsite" type="text" placeholder="https://acme.com">
+      </div>
+      <div class="field">
+        <label>Industry</label>
+        <input id="companyIndustry" type="text" placeholder="SaaS">
+      </div>
+      <div class="field">
+        <label>Size</label>
+        <select id="companySize">
+          <option value="">—</option>
+          <option value="1-10">1–10</option>
+          <option value="11-50">11–50</option>
+          <option value="51-200">51–200</option>
+          <option value="201-500">201–500</option>
+          <option value="500+">500+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Country</label>
+        <input id="companyCountry" type="text" placeholder="US">
+      </div>
+      <div class="field">
+        <label>City</label>
+        <input id="companyCity" type="text" placeholder="New York">
+      </div>
+      <div class="field">
+        <label>Phone</label>
+        <input id="companyPhone" type="text" placeholder="+1 555 000 0000">
+      </div>
+      <div class="field">
+        <label>LinkedIn</label>
+        <input id="companyLinkedin" type="text" placeholder="https://linkedin.com/company/...">
+      </div>
+      <div class="field" style="grid-column:1/-1;">
+        <label>Description</label>
+        <textarea id="companyDesc" style="height:72px;" placeholder="Brief description..."></textarea>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="saveCompany()">Save Company</button>
+  </div>
+</div>
+
+<div id="dealModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="dealModalTitle">Add Deal</div>
+      <button class="modal-close" onclick="closeDealModal()">×</button>
+    </div>
+    <input type="hidden" id="dealEditId">
+    <div class="field">
+      <label>Deal title *</label>
+      <input id="dealTitle" type="text" placeholder="e.g. Acme Corp — Enterprise Plan">
+    </div>
+    <div class="field">
+      <label>Company</label>
+      <select id="dealCompanyId">
+        <option value="">— None —</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Stage</label>
+      <select id="dealStage">
+        <option>New</option>
+        <option>Qualified</option>
+        <option>Proposal Sent</option>
+        <option>Negotiation</option>
+        <option>Closed Won</option>
+        <option>Closed Lost</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Value ($)</label>
+      <input id="dealValue" type="number" placeholder="e.g. 5000">
+    </div>
+    <div class="field">
+      <label>Expected close date</label>
+      <input id="dealCloseDate" type="date">
+    </div>
+    <div class="field">
+      <label>Priority</label>
+      <select id="dealPriority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="saveDeal()">Save Deal</button>
+  </div>
+</div>
+
+<div id="taskModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="taskModalTitle">Add Task</div>
+      <button class="modal-close" onclick="closeTaskModal()">×</button>
+    </div>
+    <input type="hidden" id="taskEditId">
+    <div class="field">
+      <label>Task title *</label>
+      <input id="taskTitle" type="text" placeholder="e.g. Follow up with GlobalBank CFO">
+    </div>
+    <div class="field">
+      <label>Type</label>
+      <select id="taskType">
+        <option value="follow_up">Follow up</option>
+        <option value="call">Call</option>
+        <option value="email">Email</option>
+        <option value="meeting">Meeting</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Status</label>
+      <select id="taskStatus">
+        <option value="open">Open</option>
+        <option value="completed">Completed</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Deal</label>
+      <select id="taskDealId">
+        <option value="">— None —</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Contact</label>
+      <select id="taskContactId">
+        <option value="">— None —</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Due date</label>
+      <input id="taskDue" type="date">
+    </div>
+    <div class="field">
+      <label>Priority</label>
+      <select id="taskPriority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Notes</label>
+      <textarea id="taskBody" style="height:80px;" placeholder="Any additional context..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="saveTask()">Save Task</button>
+  </div>
+</div>
+
+<div id="activityModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="activityModalTitle">Add Activity</div>
+      <button class="modal-close" onclick="closeActivityModal()">×</button>
+    </div>
+    <input type="hidden" id="activityEditId">
+    <div class="field">
+      <label>Type *</label>
+      <select id="activityType">
+        <option value="call">Call</option>
+        <option value="meeting">Meeting</option>
+        <option value="email">Email</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Subject</label>
+      <input id="activitySubject" type="text" placeholder="e.g. Discovery call with Jane">
+    </div>
+    <div class="field">
+      <label>Deal</label>
+      <select id="activityDealId">
+        <option value="">— None —</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Contact</label>
+      <select id="activityContactId">
+        <option value="">— None —</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Direction</label>
+      <select id="activityDirection">
+        <option value="">—</option>
+        <option value="outbound">Outbound</option>
+        <option value="inbound">Inbound</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Outcome</label>
+      <select id="activityOutcome">
+        <option value="">—</option>
+        <option value="connected">Connected</option>
+        <option value="left_voicemail">Left voicemail</option>
+        <option value="no_answer">No answer</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Date</label>
+      <input id="activityDate" type="datetime-local">
+    </div>
+    <div class="field">
+      <label>Notes</label>
+      <textarea id="activityBody" style="height:80px;" placeholder="Notes about this activity..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="saveActivity()">Save Activity</button>
+  </div>
+</div>
+
+<div id="noteModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="noteModalTitle">Add Note</div>
+      <button class="modal-close" onclick="closeNoteModal()">×</button>
+    </div>
+    <input type="hidden" id="noteEditId">
+    <div class="field">
+      <label>Deal</label>
+      <select id="noteDealId">
+        <option value="">— None —</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Contact</label>
+      <select id="noteContactId">
+        <option value="">— None —</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Note *</label>
+      <textarea id="noteBody" style="height:120px;" placeholder="Write your note here..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="saveNote()">Save Note</button>
+  </div>
+</div>
+
+<div id="obWelcomeBg" class="ob-welcome-bg hidden">
+  <div class="ob-welcome-card">
+    <div class="ob-welcome-icon-wrap">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </div>
+    <h2 class="ob-welcome-h2">Welcome to Belon!</h2>
+    <p class="ob-welcome-sub">Your AI-powered CRM assistant. Set up your workspace in 3 quick steps.</p>
+    <div class="ob-steps-list">
+      <div class="ob-step-row">
+        <div class="ob-step-num">1</div>
+        <div class="ob-step-text">
+          <strong>Connect your CRM</strong>
+          <span>HubSpot, Pipedrive, or Salesforce</span>
+        </div>
+      </div>
+      <div class="ob-step-row">
+        <div class="ob-step-num">2</div>
+        <div class="ob-step-text">
+          <strong>Wait for sync</strong>
+          <span>About 2–3 minutes</span>
+        </div>
+      </div>
+      <div class="ob-step-row">
+        <div class="ob-step-num">3</div>
+        <div class="ob-step-text">
+          <strong>Ask anything</strong>
+          <span>"Who should I contact today?"</span>
+        </div>
+      </div>
+    </div>
+    <button class="ob-cta-btn" onclick="beginOnboarding()">Get started →</button>
+    <button class="ob-skip-link" onclick="skipOnboarding()">Skip for now</button>
+  </div>
+</div>
+
+<div id="obTooltip" class="ob-tooltip hidden">
+  <div class="ob-tt-badge" id="obTtBadge">Step 1 of 2</div>
+  <div class="ob-tt-title" id="obTtTitle"></div>
+  <div class="ob-tt-desc" id="obTtDesc"></div>
+  <div class="ob-tt-actions">
+    <button class="ob-tt-skip" onclick="skipOnboarding()">Skip tour</button>
+    <button class="ob-tt-next hidden" id="obTtNext">Next →</button>
+  </div>
+</div>
+
+<div id="obPulse" class="ob-pulse hidden"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Tenant {
+  id          String   @id @default(uuid())
+  name        String
+  domain      String?
+  plan        String   @default("free")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users         User[]
+  integrations  Integration[]
+  companies     Company[]
+  contacts      Contact[]
+  deals         Deal[]
+  activities    Activity[]
+  emailEvents   EmailEvent[]
+  notes         Note[]
+  tasks         Task[]
+  syncLogs      SyncLog[]
+  settings      TenantSettings?
+  conversations Conversation[]
+  userContexts  UserContext[]
+}
+
+model User {
+  id        String   @id @default(uuid())
+  tenantId  String
+  email     String
+  name      String?
+  role      String   @default("member")
+  avatarUrl String?
+  authId    String?  @unique
+  createdAt DateTime @default(now())
+
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+  deals     Deal[]   @relation("DealOwner")
+  tasks     Task[]
+}
+
+model Integration {
+  id           String    @id @default(uuid())
+  tenantId     String
+  provider     String
+  accessToken  String
+  refreshToken String?
+  tokenExpiry  DateTime?
+  portalId     String?
+  instanceUrl  String?
+  isActive     Boolean   @default(true)
+  lastSyncAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  tenant       Tenant    @relation(fields: [tenantId], references: [id])
+}
+
+model Company {
+  id          String   @id @default(uuid())
+  tenantId    String
+  crmSource   String
+  crmId       String
+  name        String
+  domain      String?
+  industry    String?
+  size        String?
+  revenue     Float?
+  country     String?
+  city        String?
+  phone       String?
+  website     String?
+  linkedinUrl String?
+  description String?
+  ownerId     String?
+  isDeleted   Boolean  @default(false)
+  deletedAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  crmCreatedAt DateTime?
+  crmUpdatedAt DateTime?
+
+  tenant      Tenant    @relation(fields: [tenantId], references: [id])
+  contacts    Contact[]
+  deals       Deal[]
+
+  @@unique([tenantId, crmSource, crmId])
+}
+
+model Contact {
+  id               String    @id @default(uuid())
+  tenantId         String
+  crmSource        String
+  crmId            String
+  firstName        String?
+  lastName         String?
+  email            String?
+  phone            String?
+  mobilePhone      String?
+  jobTitle         String?
+  department       String?
+  linkedinUrl      String?
+  twitterHandle    String?
+  companyId        String?
+  ownerId          String?
+  isDeleted        Boolean   @default(false)
+  deletedAt        DateTime?
+  leadSource       String?
+  lifecycleStage   String?
+  lastContactedAt  DateTime?
+  lastActivityAt   DateTime?
+  emailOptOut      Boolean   @default(false)
+  score            Int?
+  tags             String[]
+  customFields     Json?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  crmCreatedAt     DateTime?
+  crmUpdatedAt     DateTime?
+
+  tenant           Tenant       @relation(fields: [tenantId], references: [id])
+  company          Company?     @relation(fields: [companyId], references: [id])
+  dealContacts     DealContact[]
+  activities       Activity[]
+  emailEvents      EmailEvent[]
+  notes            Note[]
+  tasks            Task[]
+
+  @@unique([tenantId, crmSource, crmId])
+}
+
+model Deal {
+  id                String    @id @default(uuid())
+  tenantId          String
+  crmSource         String
+  crmId             String
+  title             String
+  stage             String
+  pipeline          String?
+  value             Float?
+  currency          String    @default("USD")
+  probability       Float?
+  ownerId           String?
+  companyId         String?
+  expectedCloseAt   DateTime?
+  actualCloseAt     DateTime?
+  lastActivityAt    DateTime?
+  lastContactedAt   DateTime?
+  stageChangedAt    DateTime?
+  daysInStage       Int?
+  forecastCategory  String?
+  lostReason        String?
+  source            String?
+  type              String?
+  priority          String?
+  tags              String[]
+  customFields      Json?
+  isWon             Boolean?
+  isLost            Boolean?
+  isDeleted         Boolean   @default(false)
+  deletedAt         DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  crmCreatedAt      DateTime?
+  crmUpdatedAt      DateTime?
+
+  tenant            Tenant        @relation(fields: [tenantId], references: [id])
+  owner             User?         @relation("DealOwner", fields: [ownerId], references: [id])
+  company           Company?      @relation(fields: [companyId], references: [id])
+  contacts          DealContact[]
+  activities        Activity[]
+  emailEvents       EmailEvent[]
+  notes             Note[]
+  tasks             Task[]
+  stageHistory      StageHistory[]
+
+  @@unique([tenantId, crmSource, crmId])
+}
+
+model DealContact {
+  dealId    String
+  contactId String
+  role      String?
+
+  deal      Deal    @relation(fields: [dealId], references: [id])
+  contact   Contact @relation(fields: [contactId], references: [id])
+
+  @@id([dealId, contactId])
+}
+
+model StageHistory {
+  id          String   @id
+  dealId      String
+  fromStage   String?
+  toStage     String
+  changedAt   DateTime
+  daysInStage Int?
+
+  deal        Deal     @relation(fields: [dealId], references: [id])
+}
+
+model Activity {
+  id          String   @id @default(uuid())
+  tenantId    String
+  crmSource   String
+  crmId       String
+  type        String
+  direction   String?
+  subject     String?
+  body        String?
+  duration    Int?
+  outcome     String?
+  dealId      String?
+  contactId   String?
+  ownerId     String?
+  isDeleted   Boolean  @default(false)
+  deletedAt   DateTime?
+  occurredAt  DateTime
+  createdAt   DateTime @default(now())
+
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+  deal        Deal?    @relation(fields: [dealId], references: [id])
+  contact     Contact? @relation(fields: [contactId], references: [id])
+
+  @@unique([tenantId, crmSource, crmId])
+}
+
+model EmailEvent {
+  id            String   @id @default(uuid())
+  tenantId      String
+  crmSource     String
+  crmId         String
+  contactId     String?
+  dealId        String?
+  subject       String?
+  opens         Int      @default(0)
+  clicks        Int      @default(0)
+  replies       Int      @default(0)
+  bounced       Boolean  @default(false)
+  sentAt        DateTime?
+  lastOpenedAt  DateTime?
+  lastClickedAt DateTime?
+  repliedAt     DateTime?
+  createdAt     DateTime @default(now())
+
+  tenant        Tenant   @relation(fields: [tenantId], references: [id])
+  contact       Contact? @relation(fields: [contactId], references: [id])
+  deal          Deal?    @relation(fields: [dealId], references: [id])
+
+  @@unique([tenantId, crmSource, crmId])
+}
+
+model Note {
+  id        String   @id @default(uuid())
+  tenantId  String
+  crmSource String
+  crmId     String
+  body      String
+  dealId    String?
+  contactId String?
+  ownerId   String?
+  isDeleted Boolean  @default(false)
+  deletedAt DateTime?
+  createdAt DateTime @default(now())
+
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+  deal      Deal?    @relation(fields: [dealId], references: [id])
+  contact   Contact? @relation(fields: [contactId], references: [id])
+
+  @@unique([tenantId, crmSource, crmId])
+}
+
+model Task {
+  id          String    @id @default(uuid())
+  tenantId    String
+  crmSource   String
+  crmId       String
+  title       String
+  body        String?
+  type        String?
+  status      String    @default("open")
+  priority    String?
+  dueAt       DateTime?
+  completedAt DateTime?
+  dealId      String?
+  contactId   String?
+  ownerId     String?
+  isDeleted   Boolean   @default(false)
+  deletedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  tenant      Tenant    @relation(fields: [tenantId], references: [id])
+  deal        Deal?     @relation(fields: [dealId], references: [id])
+  contact     Contact?  @relation(fields: [contactId], references: [id])
+  owner       User?     @relation(fields: [ownerId], references: [id])
+
+  @@unique([tenantId, crmSource, crmId])
+}
+
+model SyncLog {
+  id           String   @id @default(uuid())
+  tenantId     String
+  provider     String
+  entity       String
+  status       String
+  recordsTotal Int      @default(0)
+  recordsSynced Int     @default(0)
+  errorMessage String?
+  startedAt    DateTime
+  completedAt  DateTime?
+
+  tenant       Tenant   @relation(fields: [tenantId], references: [id])
+}
+
+model TenantSettings {
+  id              String   @id @default(uuid())
+  tenantId        String   @unique
+  dataHealthScore Int?
+  primaryCrm      String?
+  icpDescription  String?
+  pipelineStages  Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  tenant          Tenant   @relation(fields: [tenantId], references: [id])
+}
+
+model QueryLog {
+  id           String   @id @default(uuid())
+  tenantId     String
+  userId       String?
+  prompt       String
+  intent       String?
+  modelUsed    String?
+  tokensIn     Int?
+  tokensOut    Int?
+  latencyMs    Int?
+  cacheHit     Boolean  @default(false)
+  feedback     String?
+  createdAt    DateTime @default(now())
+}
+
+model Conversation {
+  id        String   @id @default(uuid())
+  tenantId  String
+  userId    String
+  title     String   @default("New Chat")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tenant   Tenant        @relation(fields: [tenantId], references: [id])
+  messages ChatMessage[]
+}
+
+model ChatMessage {
+  id             String       @id @default(uuid())
+  conversationId String
+  role           String
+  content        String
+  model          String?
+  tokensIn       Int?
+  tokensOut      Int?
+  latencyMs      Int?
+  createdAt      DateTime     @default(now())
+
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+}
+
+model UserContext {
+  id        String   @id @default(uuid())
+  tenantId  String
+  userId    String   @unique
+  summary   String   @default("")
+  updatedAt DateTime @updatedAt
+
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+}

@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belon — Your Sales Pipeline. Fully Decrypted. Fully Automated.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --bg-elev: #0f0f12;
+    --bg-card: #121216;
+    --bg-card-2: #0e0e12;
+    --bg-card-hover: #16161b;
+    --border: #1e1e24;
+    --border-soft: #191920;
+    --border-bright: #2a2a33;
+    --text: #f5f5f7;
+    --text-dim: #8e8e98;
+    --text-muted: #5a5a64;
+    --accent: #ff6a1f;
+    --accent-soft: #ff8442;
+    --accent-glow: rgba(255, 106, 31, 0.4);
+    --purple: #8b7dff;
+    --purple-strong: #9b8eff;
+    --green: #4ade80;
+    --blue: #6b7eff;
+    --blue-strong: #8593ff;
+    --blue-bg: rgba(107, 126, 255, 0.12);
+    --blue-border: rgba(107, 126, 255, 0.28);
+    --display-font: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+    --body-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --maxw: 1180px;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 15px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+  }
+
+  h1, h2, h3, h4, h5, .display, .stat-num, .price-amount, .circle-label .big {
+    font-family: var(--display-font);
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 16px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: backdrop-filter .4s, background .4s, border-color .4s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(10,10,12,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom-color: var(--border);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -.4px;
+  }
+  .logo-mark {
+    width: 26px; height: 26px;
+    display: grid; place-items: center;
+    color: var(--blue-strong);
+  }
+  .nav-links {
+    display: flex; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform .2s var(--ease), box-shadow .3s, background .3s;
+    box-shadow: 0 0 24px rgba(255,106,31,.35);
+    font-family: var(--display-font);
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    background: var(--accent-soft);
+    box-shadow: 0 4px 28px var(--accent-glow);
+  }
+
+  .mobile-toggle { display: none; }
+
+  .hero {
+    position: relative;
+    padding: 150px 0 80px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 1100px; height: 720px;
+    background: radial-gradient(ellipse at center,
+      rgba(255, 106, 31, 0.45) 0%,
+      rgba(255, 106, 31, 0.22) 22%,
+      rgba(217, 74, 10, 0.08) 48%,
+      transparent 68%);
+    filter: blur(30px);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulse 10s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: .9; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.04); }
+  }
+
+  .hero-dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .85;
+  }
+  .hero > :not(.hero-glow):not(.hero-dots) { position: relative; z-index: 1; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 18px;
+    background: rgba(255, 106, 31, 0.08);
+    border: 1px solid rgba(255, 106, 31, 0.2);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffdcc4;
+    margin-bottom: 32px;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(74, 222, 128, .7);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100% {opacity:1;} 50% {opacity:.5;} }
+
+  h1 {
+    font-weight: 800;
+    font-size: clamp(42px, 6.8vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -2.8px;
+    margin-bottom: 26px;
+  }
+
+  .hero-sub {
+    max-width: 640px;
+    margin: 0 auto 40px;
+    color: var(--text-dim);
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
+  .cta-row {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 26px;
+    font-family: var(--display-font);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    transition: transform .25s var(--ease), box-shadow .3s, background .3s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 40px rgba(255, 106, 31, .4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 48px var(--accent-glow);
+    background: var(--accent-soft);
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    border: 1px solid var(--border-bright);
+  }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-2px);
+  }
+
+  .hero-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+
+  .mockup {
+    margin-top: 60px;
+    max-width: 1040px;
+    margin-left: auto; margin-right: auto;
+    padding: 16px;
+    background: rgba(14,14,18,0.7);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    position: relative;
+    box-shadow: 0 30px 80px -30px rgba(255,106,31,.25);
+  }
+  .mockup-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 4px 8px 16px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 16px;
+  }
+  .mockup-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .bolt-mark {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #6b7eff, #8b7dff);
+    display: grid; place-items: center;
+    color: #fff;
+  }
+  .live-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px;
+    background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 500;
+  }
+  .live-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(74,222,128,.8);
+    animation: blink 1.5s infinite;
+  }
+  .mockup-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 14px;
+  }
+  .mockup-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: left;
+  }
+  .panel-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--display-font);
+  }
+  .panel-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .panel-header-center {
+    justify-content: center;
+    text-align: center;
+  }
+  .workflow-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .wf-card {
+    background: rgba(18, 18, 24, 0.8);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 14px 14px 12px;
+    text-align: center;
+  }
+  .wf-card .label {
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .wf-card .name {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-family: var(--display-font);
+  }
+  .wf-card .bar {
+    height: 3px;
+    background: #2c2c36;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0 6px;
+  }
+  .wf-card .bar::before {
+    content: '';
+    display: block;
+    width: 68%;
+    height: 100%;
+    background: #4a4a56;
+    border-radius: 999px;
+  }
+  .wf-running {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: rgba(18, 18, 24, 0.8);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+  .wf-running .left { display: flex; align-items: center; gap: 10px; }
+  .wf-running .icon {
+    width: 24px; height: 24px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #6b7eff, #8b7dff);
+    display: grid; place-items: center;
+    color: #fff;
+  }
+  .wf-running .status { color: var(--green); font-weight: 500; font-size: 12px; }
+
+  .signal-item {
+    background: rgba(18, 18, 24, 0.8);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .signal-item:last-child { margin-bottom: 0; }
+  .signal-item .head {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-family: var(--display-font);
+  }
+  .signal-item .insight {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .stats {
+    padding: 56px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: clamp(44px, 6vw, 72px);
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -2.5px;
+    margin-bottom: 10px;
+  }
+  .stat-label {
+    font-size: 14px;
+    color: var(--text-dim);
+    font-weight: 400;
+  }
+
+  section { padding: 100px 0; position: relative; }
+  .section-head { text-align: center; margin-bottom: 52px; }
+  .section-head h2 {
+    font-weight: 800;
+    font-size: clamp(32px, 4.5vw, 50px);
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+    margin-bottom: 18px;
+  }
+  .section-head p {
+    color: var(--text-dim);
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 15.5px;
+  }
+
+  .signals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .signal {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 22px;
+    transition: border-color .3s, transform .4s var(--ease), background .3s;
+  }
+  .signal:hover {
+    border-color: rgba(255, 106, 31, 0.3);
+    transform: translateY(-3px);
+    background: var(--bg-card-hover);
+  }
+  .signal-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: rgba(255, 106, 31, 0.1);
+    color: var(--accent);
+    display: grid; place-items: center;
+    margin-bottom: 18px;
+  }
+  .signal h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -.3px;
+  }
+  .signal p {
+    color: var(--text-dim);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .step {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 24px;
+    transition: transform .4s var(--ease), border-color .3s;
+  }
+  .step:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue-border);
+  }
+  .step-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 14px 5px 5px;
+    background: rgba(18,18,24,0.8);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--display-font);
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  .step-num {
+    width: 22px; height: 22px;
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-border);
+    color: var(--blue-strong);
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: grid; place-items: center;
+  }
+  .step p {
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 22px;
+  }
+  .step-visual {
+    height: 100px;
+    background: rgba(15,15,20,0.5);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    display: grid; place-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .step-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(107,126,255,.06), transparent 70%);
+  }
+
+  .automations {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .auto-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 26px;
+    transition: all .3s var(--ease);
+  }
+  .auto-card:hover {
+    border-color: rgba(74, 222, 128, 0.25);
+    transform: translateY(-4px);
+  }
+  .auto-card .signal-label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-family: var(--display-font);
+  }
+  .auto-card .insight-line {
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .auto-card .action {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--display-font);
+  }
+
+  .accuracy-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+  }
+  .accuracy-head h2 {
+    font-weight: 800;
+    font-size: clamp(34px, 4.5vw, 54px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+  }
+  .accuracy-head > p {
+    color: var(--text-dim);
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+  .accuracy-list { display: flex; flex-direction: column; gap: 2px; }
+  .acc-item {
+    display: flex; gap: 14px;
+    padding: 9px 0;
+    align-items: flex-start;
+  }
+  .acc-num {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-border);
+    color: var(--blue-strong);
+    display: grid; place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--display-font);
+  }
+  .acc-item h5 {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .acc-item p {
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  .circle-wrap {
+    display: grid; place-items: center;
+    position: relative;
+  }
+  .progress-circle {
+    width: 340px; height: 340px;
+    transform: rotate(-90deg);
+  }
+  .progress-circle circle {
+    fill: none;
+    stroke-width: 8;
+  }
+  .progress-circle .track { stroke: var(--border-bright); }
+  .progress-circle .fill {
+    stroke: var(--text);
+    stroke-linecap: round;
+    stroke-dasharray: 1005;
+    stroke-dashoffset: 1005;
+    transition: stroke-dashoffset 2.2s var(--ease);
+    opacity: .4;
+  }
+  .circle-label {
+    position: absolute;
+    text-align: center;
+  }
+  .circle-label .big {
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2.5px;
+  }
+  .circle-label .big span {
+    font-size: 42px;
+  }
+  .circle-label .small {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    font-weight: 400;
+    font-family: var(--body-font);
+  }
+
+  .integrations-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .int-chip {
+    padding: 9px 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+    font-weight: 500;
+    transition: all .3s;
+  }
+  .int-chip:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    transform: translateY(-2px);
+  }
+
+  .choose-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .choose-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 30px 28px;
+    transition: border-color .3s, transform .4s var(--ease);
+  }
+  .choose-item:hover {
+    border-color: rgba(255, 106, 31, 0.25);
+    transform: translateY(-4px);
+  }
+  .choose-item h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.25;
+    letter-spacing: -.3px;
+  }
+  .choose-item p {
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .testimonial {
+    padding: 26px 26px 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    transition: border-color .3s, transform .3s var(--ease);
+    display: flex;
+    flex-direction: column;
+  }
+  .testimonial:hover {
+    border-color: rgba(255, 106, 31, 0.25);
+    transform: translateY(-4px);
+  }
+  .testimonial .quote {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+    color: var(--text);
+    flex: 1;
+  }
+  .testimonial .who {
+    font-size: 13px;
+    color: var(--text-dim);
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  .pricing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .price-card {
+    position: relative;
+    padding: 30px 32px 32px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+  }
+  .most-popular {
+    position: absolute;
+    top: 28px; right: 28px;
+    padding: 4px 11px;
+    background: rgba(139, 125, 255, 0.15);
+    color: var(--purple-strong);
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 6px;
+    font-family: var(--display-font);
+  }
+  .price-name {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 700;
+    margin-bottom: 14px;
+    font-family: var(--display-font);
+  }
+  .price-amount {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1.8px;
+    margin-bottom: 14px;
+  }
+  .price-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 26px;
+    line-height: 1.5;
+    min-height: 44px;
+  }
+  .price-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 13px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 600;
+    transition: all .25s;
+    border: 1px solid transparent;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--display-font);
+    box-shadow: 0 0 24px rgba(255, 106, 31, .3);
+  }
+  .price-btn.outline {
+    background: rgba(20, 20, 26, 0.6);
+    color: var(--text);
+    border-color: var(--border);
+    box-shadow: none;
+  }
+  .price-btn:hover:not(.outline) {
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+  }
+  .price-btn.outline:hover {
+    background: rgba(255,255,255,.04);
+    border-color: var(--text-muted);
+  }
+  .pricing-note {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--text-dim);
+    font-size: 13.5px;
+  }
+
+  .faq-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    cursor: pointer;
+    transition: border-color .3s, background .3s;
+  }
+  .faq-item:hover { border-color: var(--border-bright); }
+  .faq-item[open] { border-color: rgba(139, 125, 255, 0.3); background: rgba(139, 125, 255, 0.03); }
+
+  .faq-item summary {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 15.5px;
+    font-weight: 700;
+    font-family: var(--display-font);
+    list-style: none;
+    cursor: pointer;
+    letter-spacing: -.2px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-toggle {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(139, 125, 255, 0.4);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    margin-left: 14px;
+    position: relative;
+    transition: background .3s;
+  }
+  .faq-item[open] .faq-toggle { background: rgba(139, 125, 255, 0.08); }
+  .faq-toggle::before,
+  .faq-toggle::after {
+    content: '';
+    position: absolute;
+    background: var(--purple-strong);
+    border-radius: 2px;
+    transition: transform .3s var(--ease), opacity .3s;
+  }
+  .faq-toggle::before {
+    width: 10px; height: 1.5px;
+  }
+  .faq-toggle::after {
+    width: 1.5px; height: 10px;
+  }
+  .faq-item[open] .faq-toggle::after { transform: scaleY(0); opacity: 0; }
+  .faq-item .answer {
+    color: var(--text-dim);
+    font-size: 14px;
+    padding-top: 12px;
+    line-height: 1.6;
+  }
+
+  .final-cta {
+    text-align: center;
+    padding: 110px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    bottom: -300px; left: 50%;
+    transform: translateX(-50%);
+    width: 900px; height: 550px;
+    background: radial-gradient(ellipse at center, var(--accent-glow), transparent 60%);
+    filter: blur(40px);
+    z-index: 0;
+  }
+  .final-cta > * { position: relative; z-index: 1; }
+  .final-cta h2 {
+    font-weight: 800;
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 18px;
+  }
+  .final-cta .lead {
+    color: var(--text-dim);
+    font-size: 16px;
+    max-width: 580px;
+    margin: 0 auto 38px;
+  }
+  .email-form {
+    display: flex;
+    max-width: 520px;
+    margin: 0 auto 16px;
+    gap: 6px;
+    padding: 5px;
+    background: rgba(15, 15, 20, 0.7);
+    border: 1px solid rgba(139, 125, 255, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(139, 125, 255, 0.1);
+  }
+  .email-form input {
+    flex: 1;
+    padding: 12px 16px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 14.5px;
+  }
+  .email-form input::placeholder { color: var(--text-muted); }
+  .email-form button {
+    padding: 12px 22px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--display-font);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .25s, transform .2s;
+  }
+  .email-form button:hover {
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+  }
+  .final-cta .microcopy {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .final-cta .waitlist-count {
+    margin-top: 18px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 38px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .foot-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+  .foot-brand .tagline {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 400;
+  }
+  .foot-links {
+    display: flex; gap: 28px;
+    justify-content: center;
+  }
+  .foot-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color .3s;
+    font-weight: 500;
+    font-size: 13.5px;
+  }
+  .foot-links a:hover { color: var(--text); }
+  .foot-copy { text-align: right; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .9s var(--ease), transform .9s var(--ease);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal[data-d="1"] { transition-delay: .08s; }
+  .reveal[data-d="2"] { transition-delay: .16s; }
+  .reveal[data-d="3"] { transition-delay: .24s; }
+  .reveal[data-d="4"] { transition-delay: .32s; }
+  .reveal[data-d="5"] { transition-delay: .4s; }
+
+  .signals-grid .signal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+  }
+  .signals-grid.in .signal { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .mobile-toggle {
+      display: grid; place-items: center;
+      width: 40px; height: 40px;
+      background: transparent;
+      border: 1px solid var(--border-bright);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    nav .nav-cta { display: none; }
+    .mobile-menu-open .nav-links {
+      display: flex;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      flex-direction: column;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 28px;
+      gap: 20px;
+    }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+    .signals-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: 1fr; }
+    .automations { grid-template-columns: 1fr; }
+    .accuracy-block { grid-template-columns: 1fr; gap: 60px; }
+    .progress-circle { width: 280px; height: 280px; }
+    .circle-label .big { font-size: 60px; }
+    .circle-label .big span { font-size: 34px; }
+    .choose-grid { grid-template-columns: 1fr; }
+    .testimonials { grid-template-columns: 1fr; }
+    .pricing { grid-template-columns: 1fr; }
+    .mockup-grid { grid-template-columns: 1fr; }
+    section { padding: 80px 0; }
+    .hero { padding: 130px 0 60px; }
+    .foot-row { grid-template-columns: 1fr; text-align: center; }
+    .foot-copy { text-align: center; }
+  }
+  @media (max-width: 560px) {
+    .container { padding: 0 20px; }
+    nav { padding: 14px 20px; }
+    .signals-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .email-form { flex-direction: column; border-radius: 12px; }
+    .email-form button { width: 100%; }
+    .cta-row .btn { width: 100%; justify-content: center; }
+    .most-popular { top: 18px; right: 18px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="rgba(107,126,255,0.18)"/>
+        <path d="M12 7L16 9.5V14.5L12 17L8 14.5V9.5L12 7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    Belon
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#accuracy">Accuracy</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Join the Waitlist</a>
+  <button class="mobile-toggle" onclick="document.body.classList.toggle('mobile-menu-open')" aria-label="Menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+</nav>
+
+<header class="hero">
+  <div class="hero-glow"></div>
+  <svg class="hero-dots" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice">
+    <circle cx="280" cy="480" r="8" fill="#8b7dff"/>
+    <circle cx="1120" cy="520" r="8" fill="#6b7eff"/>
+    <circle cx="720" cy="660" r="7" fill="#6b7eff"/>
+    <path d="M 280 480 Q 500 500 720 660" stroke="#8b7dff" stroke-width="1" stroke-dasharray="4 6" fill="none" opacity=".35"/>
+    <path d="M 720 660 Q 920 580 1120 520" stroke="#6b7eff" stroke-width="1" stroke-dasharray="4 6" fill="none" opacity=".35"/>
+  </svg>
+
+  <div class="container">
+    <div class="badge reveal">
+      <span class="badge-dot"></span>
+      100% Autonomous · 99% Accuracy · 50+ Simultaneous Actions
+    </div>
+    <h1 class="reveal" data-d="1">Your Sales Pipeline.<br>Fully Decrypted.<br>Fully Automated.</h1>
+    <p class="hero-sub reveal" data-d="2">Belon is the only AI agent that runs 50+ autonomous automations simultaneously — uncovering 100+ hidden signals from your CRM pipeline with zero human input.</p>
+    <div class="cta-row reveal" data-d="3">
+      <a href="#cta" class="btn btn-primary">Join the Waitlist — It's Free</a>
+      <a href="#how-it-works" class="btn btn-ghost">See How It Works</a>
+    </div>
+    <div class="hero-meta reveal" data-d="4">No credit card required · 5-day free trial · $1,000/year after</div>
+
+    <div class="mockup reveal" data-d="5">
+      <div class="mockup-header">
+        <div class="mockup-logo">
+          <div class="bolt-mark">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/></svg>
+          </div>
+          Belon
+        </div>
+        <div class="live-badge"><span class="dot"></span> Live</div>
+      </div>
+      <div class="mockup-grid">
+        <div class="mockup-panel">
+          <div class="panel-header">
+            <div class="panel-title">Belon's automation engine</div>
+            <div class="panel-sub">Workflow nodes</div>
+          </div>
+          <div class="workflow-grid">
+            <div class="wf-card">
+              <div class="label">Trigger</div>
+              <div class="name">CRM Scan</div>
+              <div class="bar"></div>
+            </div>
+            <div class="wf-card">
+              <div class="label">Condition</div>
+              <div class="name">Signals detected</div>
+              <div class="bar"></div>
+            </div>
+            <div class="wf-card">
+              <div class="label">AI Action</div>
+              <div class="name">Next best action</div>
+              <div class="bar"></div>
+            </div>
+            <div class="wf-card">
+              <div class="label">CRM Action</div>
+              <div class="name">Execute + alert</div>
+              <div class="bar"></div>
+            </div>
+          </div>
+          <div class="wf-running">
+            <div class="left">
+              <div class="icon">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/></svg>
+              </div>
+              Next best action cards
+            </div>
+            <span class="status">Running</span>
+          </div>
+        </div>
+
+        <div class="mockup-panel">
+          <div class="panel-header panel-header-center">
+            <div class="panel-title">Live signals</div>
+          </div>
+          <div class="signal-item">
+            <div class="head">Signal: Deal Stalling Detected</div>
+            <div class="insight">Insight: BlueSky Ltd — 22 days without engagement</div>
+          </div>
+          <div class="signal-item">
+            <div class="head">Signal: Churn Risk Identified</div>
+            <div class="insight">Insight: PeakMetrics — health score dropped to 28</div>
+          </div>
+          <div class="signal-item">
+            <div class="head">Signal: Budget Signal Found</div>
+            <div class="insight">Insight: TechFlow Inc — buyer mentioned Q2 budget</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="stat-num" data-count="50" data-suffix="+">0</div>
+        <div class="stat-label">Simultaneous Automations</div>
+      </div>
+      <div class="reveal" data-d="1">
+        <div class="stat-num" data-count="100" data-suffix="+">0</div>
+        <div class="stat-label">Pipeline Signals Decrypted</div>
+      </div>
+      <div class="reveal" data-d="2">
+        <div class="stat-num" data-count="99" data-suffix="%">0</div>
+        <div class="stat-label">Accuracy Rate</div>
+      </div>
+      <div class="reveal" data-d="3">
+        <div class="stat-num" data-count="0" data-suffix="">0</div>
+        <div class="stat-label">Human Inputs Required</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>100+ Signals Your CRM Will Never Show You</h2>
+      <p>Belon's decryption engine autonomously analyzes every hidden pattern in your pipeline — in real time, 24/7</p>
+    </div>
+    <div class="signals-grid" id="signals-grid">
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h4>Deal Velocity Decay</h4><p>Detects when deals are slowing down before your reps notice</p></div>
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h4>Engagement Sentiment Shift</h4><p>Identifies when a buyer's tone is turning cold</p></div>
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h4>Stage Anomaly Detection</h4><p>Flags deals stuck longer than your pipeline average</p></div>
+
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 3 3 2-3 2 3 3-3 3 3V10a8 8 0 0 0-8-8z"/></svg></div><h4>Ghost Deal Detection</h4><p>Surfaces deals with zero activity automatically</p></div>
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><h4>Win Probability Score</h4><p>AI-predicted close likelihood per deal, updated in real time</p></div>
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div><h4>Competitor Mention Detection</h4><p>Catches competitor references in emails and notes</p></div>
+
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h4>Budget Signal Detection</h4><p>Identifies when buyers reveal budget intent</p></div>
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><h4>Decision Maker Gap</h4><p>Flags deals missing key stakeholder contact</p></div>
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><h4>Multi-Threading Score</h4><p>Measures how many stakeholders you're engaging per deal</p></div>
+
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div><h4>Forecast Risk Flag</h4><p>Predicts deals likely to slip this quarter</p></div>
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h4>Response Time Decay</h4><p>Detects when slow rep replies are hurting deals</p></div>
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div><h4>Deal Momentum Score</h4><p>Tracks whether each deal is accelerating or decelerating</p></div>
+
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></div><h4>Pipeline Velocity Score</h4><p>Measures overall pipeline speed vs your benchmark</p></div>
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg></div><h4>Email Engagement Drop</h4><p>Detects declining open and reply rates per deal</p></div>
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h4>Meeting Frequency Decay</h4><p>Flags when meeting cadence is declining</p></div>
+
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg></div><h4>Buyer Intent Signal</h4><p>Identifies strong purchase intent signals in communications</p></div>
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h4>Urgency Signal Detection</h4><p>Detects urgency language in buyer communications</p></div>
+      <div class="signal"><div class="signal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="9" height="9" rx="1"/><rect x="13" y="7" width="9" height="9" rx="1"/><rect x="7.5" y="2.5" width="9" height="9" rx="1"/></svg></div><h4>Deal Complexity Score</h4><p>Measures deal risk based on stakeholder complexity</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" style="border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>100% Autonomous. Zero Human Input.</h2>
+      <p>Belon runs every automation silently in the background — from signal detection to action execution</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal" data-d="1">
+        <div class="step-tag"><span class="step-num">1</span>Step 1 — Connect Your CRM</div>
+        <p>Plug in HubSpot, Salesforce, or Dynamics in under 2 minutes. Belon immediately starts scanning your pipeline.</p>
+        <div class="step-visual"></div>
+      </div>
+      <div class="step reveal" data-d="2">
+        <div class="step-tag"><span class="step-num">2</span>Step 2 — Belon Decrypts Your Pipeline</div>
+        <p>100+ hidden signals are analyzed automatically across every deal, rep, and account — 24 hours a day.</p>
+        <div class="step-visual"></div>
+      </div>
+      <div class="step reveal" data-d="3">
+        <div class="step-tag"><span class="step-num">3</span>Step 3 — Automations Execute</div>
+        <p>Every insight triggers a next best action — emails sent, CRM updated, team alerted — all without anyone lifting a finger.</p>
+        <div class="step-visual"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Every Insight Becomes An Instant Automation</h2>
+      <p>Belon doesn't just find problems — it fixes them automatically</p>
+    </div>
+    <div class="automations">
+      <div class="auto-card reveal" data-d="1">
+        <div class="signal-label">Signal: Deal Stalling Detected</div>
+        <div class="insight-line">Insight: BlueSky Ltd — 22 days without engagement</div>
+        <div class="action">Action: Re-engagement email sent automatically ✓</div>
+      </div>
+      <div class="auto-card reveal" data-d="2">
+        <div class="signal-label">Signal: Churn Risk Identified</div>
+        <div class="insight-line">Insight: PeakMetrics — health score dropped to 28</div>
+        <div class="action">Action: Urgent call scheduled automatically ✓</div>
+      </div>
+      <div class="auto-card reveal" data-d="3">
+        <div class="signal-label">Signal: Budget Signal Found</div>
+        <div class="insight-line">Insight: TechFlow Inc — buyer mentioned Q2 budget</div>
+        <div class="action">Action: Closing proposal drafted and sent ✓</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="accuracy" style="border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="accuracy-block">
+      <div class="accuracy-head reveal">
+        <h2>Built For 99% Accuracy</h2>
+        <p>10 layers of intelligence verify every signal before any action is taken</p>
+        <div class="accuracy-list">
+          <div class="acc-item"><div class="acc-num">1</div><div><h5>Multi-Signal Scoring</h5><p>15+ data points combined per insight</p></div></div>
+          <div class="acc-item"><div class="acc-num">2</div><div><h5>Historical Pattern Matching</h5><p>learns from your past won and lost deals</p></div></div>
+          <div class="acc-item"><div class="acc-num">3</div><div><h5>Confidence Intervals</h5><p>every prediction shows a certainty score</p></div></div>
+          <div class="acc-item"><div class="acc-num">4</div><div><h5>Real-Time Data Sync</h5><p>syncs every 15 minutes, never stale</p></div></div>
+          <div class="acc-item"><div class="acc-num">5</div><div><h5>Cross-Validation</h5><p>CRM vs email vs calendar vs Slack</p></div></div>
+          <div class="acc-item"><div class="acc-num">6</div><div><h5>Rep Behavior Modeling</h5><p>calibrates individually per rep</p></div></div>
+          <div class="acc-item"><div class="acc-num">7</div><div><h5>Industry Benchmarking</h5><p>compares against your sector standards</p></div></div>
+          <div class="acc-item"><div class="acc-num">8</div><div><h5>Anomaly Baseline Calibration</h5><p>sets normal benchmarks per deal type</p></div></div>
+          <div class="acc-item"><div class="acc-num">9</div><div><h5>Continuous Feedback Loop</h5><p>gets smarter with every outcome</p></div></div>
+          <div class="acc-item"><div class="acc-num">10</div><div><h5>Ensemble AI Models</h5><p>multiple models vote on every prediction</p></div></div>
+        </div>
+      </div>
+      <div class="circle-wrap reveal" data-d="2">
+        <svg class="progress-circle" viewBox="0 0 340 340">
+          <circle class="track" cx="170" cy="170" r="160" />
+          <circle class="fill" cx="170" cy="170" r="160" />
+        </svg>
+        <div class="circle-label">
+          <div class="big">99<span>%</span></div>
+          <div class="small">verified accuracy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Connects To Your Entire Sales Stack</h2>
+    </div>
+    <div class="integrations-row reveal" data-d="1">
+      <div class="int-chip">HubSpot</div>
+      <div class="int-chip">Salesforce</div>
+      <div class="int-chip">Microsoft Dynamics</div>
+      <div class="int-chip">Gmail</div>
+      <div class="int-chip">Slack</div>
+      <div class="int-chip">Zoom</div>
+      <div class="int-chip">LinkedIn Sales Navigator</div>
+      <div class="int-chip">Outlook</div>
+      <div class="int-chip">Google Calendar</div>
+      <div class="int-chip">Pipedrive</div>
+    </div>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Why Sales Teams Choose Belon</h2>
+    </div>
+    <div class="choose-grid">
+      <div class="choose-item reveal" data-d="1">
+        <h4>Replaces an $80K/year Analyst</h4>
+        <p>Belon runs 24/7 and never misses a signal. No salary, no sick days, no human error.</p>
+      </div>
+      <div class="choose-item reveal" data-d="2">
+        <h4>Prevents 20% Revenue Leakage</h4>
+        <p>The average company loses 20% of pipeline to stalled deals. Belon catches every single one.</p>
+      </div>
+      <div class="choose-item reveal" data-d="3">
+        <h4>10x Faster Than Manual Reviews</h4>
+        <p>What takes your team hours every week, Belon completes in minutes — automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>What Sales Leaders Are Saying</h2>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial reveal" data-d="1">
+        <p class="quote">"Belon found 3 stalled deals we had no idea about. Recovered $45K in pipeline in the first week."</p>
+        <div class="who">— James R., VP of Sales · TechFlow Inc</div>
+      </div>
+      <div class="testimonial reveal" data-d="2">
+        <p class="quote">"The automation runs 24/7. Our reps stopped doing manual CRM updates completely."</p>
+        <div class="who">— Sarah M., Sales Director · CloudNine</div>
+      </div>
+      <div class="testimonial reveal" data-d="3">
+        <p class="quote">"99% accuracy is no joke. Every insight Belon surfaces has been spot on for our team."</p>
+        <div class="who">— David K., Head of Revenue · DataBridge</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Simple, Transparent Pricing</h2>
+    </div>
+    <div class="pricing">
+      <div class="price-card reveal" data-d="1">
+        <div class="price-name">Free Trial</div>
+        <div class="price-amount">Free for 5 days</div>
+        <p class="price-desc">Full access to all automations, 100+ signals, all integrations</p>
+        <a href="/app" class="price-btn">Start Free Trial</a>
+      </div>
+      <div class="price-card reveal" data-d="2">
+        <div class="most-popular">Most Popular</div>
+        <div class="price-name">Annual Plan</div>
+        <div class="price-amount">$1,000/year</div>
+        <p class="price-desc">Everything in free + unlimited automations, priority support, custom workflows</p>
+        <a href="#cta" class="price-btn outline">Upgrade to Annual</a>
+      </div>
+    </div>
+    <p class="pricing-note reveal" data-d="3">No credit card required for trial · Cancel anytime · Self-checkout upgrade</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Everything You Need To Know</h2>
+    </div>
+    <div class="faq-wrap">
+      <details class="faq-item reveal" open>
+        <summary>How long does setup take? <span class="faq-toggle"></span></summary>
+        <p class="answer">Under 2 minutes. Connect your CRM and Belon starts immediately.</p>
+      </details>
+      <details class="faq-item reveal" data-d="1">
+        <summary>What CRMs does Belon support? <span class="faq-toggle"></span></summary>
+        <p class="answer">HubSpot, Salesforce, Pipedrive, and Microsoft Dynamics natively. Custom integrations with any CRM via REST API are available on request.</p>
+      </details>
+      <details class="faq-item reveal" data-d="2">
+        <summary>Is there really no human input needed? <span class="faq-toggle"></span></summary>
+        <p class="answer">Correct. Belon runs autonomously — reading signals, scoring deals, and triggering automations. You only approve communications when you want to; otherwise, everything happens automatically.</p>
+      </details>
+      <details class="faq-item reveal" data-d="3">
+        <summary>How does Belon achieve 99% accuracy? <span class="faq-toggle"></span></summary>
+        <p class="answer">Every signal is cross-validated across 10 independent layers — multi-signal scoring, historical pattern matching, rep behavior modeling, and ensemble AI models. Every prediction comes with a confidence score.</p>
+      </details>
+      <details class="faq-item reveal" data-d="4">
+        <summary>What happens after the 5-day free trial? <span class="faq-toggle"></span></summary>
+        <p class="answer">Your account pauses automations. No surprise charges. Upgrade to the $1,000/year plan at any time to resume — historical signal data is preserved.</p>
+      </details>
+      <details class="faq-item reveal" data-d="5">
+        <summary>Can I customize the automation workflows? <span class="faq-toggle"></span></summary>
+        <p class="answer">Yes. Every signal can trigger custom Slack alerts, email drafts, CRM updates, or webhooks. Annual plan users get dedicated support for building custom agent logic.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="cta" class="final-cta">
+  <div class="container">
+    <h2 class="reveal">Be First To Decrypt Your Pipeline</h2>
+    <p class="lead reveal" data-d="1">Join the waitlist and get early access when Belon launches. Free 5-day trial included.</p>
+    <form class="email-form reveal" data-d="2" id="waitlist-form">
+      <input type="email" id="waitlist-email" placeholder="Enter your work email" required>
+      <button type="submit" id="waitlist-btn">Join the Waitlist</button>
+    </form>
+    <script>
+      document.getElementById('waitlist-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('waitlist-btn');
+        const email = document.getElementById('waitlist-email').value;
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        try {
+          const res = await fetch('/waitlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email })
+          });
+          if (res.ok || res.status === 409) {
+            btn.textContent = '✓ Added';
+            btn.style.background = 'var(--green)';
+          } else {
+            btn.textContent = 'Try again';
+            btn.disabled = false;
+          }
+        } catch {
+          btn.textContent = 'Try again';
+          btn.disabled = false;
+        }
+      });
+    </script>
+    <div class="microcopy reveal" data-d="3">No spam. No credit card. Cancel anytime.</div>
+    <div class="waitlist-count reveal" data-d="4">Join 300+ sales leaders already on the waitlist.</div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container foot-row">
+    <div class="foot-brand">
+      <div class="logo">
+        <div class="logo-mark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="rgba(107,126,255,0.18)"/>
+            <path d="M12 7L16 9.5V14.5L12 17L8 14.5V9.5L12 7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        Belon
+      </div>
+      <div class="tagline">Your pipeline. Fully decrypted.</div>
+    </div>
+    <div class="foot-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="foot-copy">© 2026 Belon. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.body.classList.remove('mobile-menu-open'));
+  });
+
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  const gridObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.signal').forEach((el, i) => {
+          el.style.transitionDelay = (i * 0.04) + 's';
+        });
+        gridObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  const sg = document.getElementById('signals-grid');
+  if (sg) gridObs.observe(sg);
+
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        if (target === 0) { el.textContent = '0' + suffix; countObs.unobserve(el); return; }
+        const dur = 1800;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(target * eased) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target + suffix;
+        };
+        requestAnimationFrame(tick);
+        countObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => countObs.observe(el));
+
+  const circleObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const c = e.target.querySelector('.fill');
+        if (c) {
+          const circ = 2 * Math.PI * 160;
+          c.style.strokeDashoffset = circ * (1 - 0.99);
+        }
+        circleObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.circle-wrap').forEach(el => circleObs.observe(el));
+
+  document.addEventListener('mousemove', (e) => {
+    const glow = document.querySelector('.hero-glow');
+    if (!glow) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 24;
+    const y = (e.clientY / window.innerHeight - 0.5) * 16;
+    glow.style.transform = `translateX(calc(-50% + ${x}px)) translateY(${y}px)`;
+  });
+</script>
+
+</body>
+</html>
